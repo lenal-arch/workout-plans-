@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FF6B9D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Balet & Pilates Studio" />
+  <title>Balet &amp; Pilates Studio</title>
+  <style>
+    :root {
+      --pink: #FF6B9D;
+      --pink-soft: #FF85B3;
+      --coral: #FF7A6E;
+      --teal: #14B8A6;
+      --blue: #38BDF8;
+      --blue-soft: #E0F2FE;
+      --bg: #FFF9FB;
+      --surface: #FFFFFF;
+      --ink: #27303F;
+      --muted: #64748B;
+      --border: #F1DCE5;
+      --shadow: 0 12px 30px -14px rgba(255, 107, 157, 0.25);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 94px;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--pink), var(--coral), var(--teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .pill:active, button:active {
+      transform: scale(0.97);
+    }
+
+    .pill.grad {
+      border: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink), var(--coral));
+      box-shadow: 0 8px 20px -8px rgba(255, 107, 157, 0.65);
+    }
+
+    .pill.teal {
+      border: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #FF6B9D 0%, #FF7A6E 52%, #38BDF8 125%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 18px 34px -14px rgba(255, 107, 157, 0.48);
+      padding: 20px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title {
+      margin: 10px 0 4px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .hero-metric {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .hero-metric strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .hero-metric span {
+      font-size: 10px;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .btn-start {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pink);
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Notice banner */
+    .notice {
+      background: var(--blue-soft);
+      border: 1px solid #BAE6FD;
+      color: #0C4A6E;
+      border-radius: 18px;
+      padding: 11px 14px;
+      font-size: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Progress bars */
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      overflow: hidden;
+    }
+
+    .bar-track.sm {
+      height: 7px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink), var(--coral), var(--teal));
+      transition: width 0.35s ease;
+    }
+
+    .bar-fill.water {
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+    }
+
+    /* Day Strip */
+    .h-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .day-chip {
+      flex: 0 0 auto;
+      min-width: 58px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 8px 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .day-chip.active {
+      background: linear-gradient(135deg, var(--pink), var(--pink-soft));
+      color: #fff;
+      border-color: transparent;
+    }
+    .day-chip.done-dot::after {
+      content: '•';
+      display: block;
+      font-size: 12px;
+      line-height: 0.7;
+      color: var(--teal);
+    }
+    .day-chip.active.done-dot::after {
+      color: #fff;
+    }
+
+    /* Checklist */
+    .ex-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #FFFDFE;
+      cursor: pointer;
+    }
+    .ex-item.checked {
+      background: #F0FDFA;
+      border-color: #99F6E4;
+    }
+    .ex-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      border: 2px solid var(--pink-soft);
+      background: #fff;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ex-item.checked .ex-box {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .ex-item.checked .ex-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .ex-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ex-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Hydration Bottle */
+    .water-wrap {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .bottle {
+      width: 60px;
+      height: 116px;
+      border-radius: 18px 18px 22px 22px;
+      border: 3px solid var(--blue);
+      background: var(--blue-soft);
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    .bottle::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 16px;
+      width: 22px;
+      height: 8px;
+      border-radius: 6px 6px 0 0;
+      background: var(--teal);
+    }
+    .bottle-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: linear-gradient(180deg, var(--blue), var(--teal));
+      transition: height 0.35s ease;
+    }
+    .water-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .w-btn {
+      border: 1px solid #BAE6FD;
+      background: var(--blue-soft);
+      color: #0369A1;
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .w-btn.primary {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: #fff;
+      border: none;
+    }
+    .w-btn.reset {
+      background: #F1F5F9;
+      color: var(--muted);
+      border-color: #E2E8F0;
+    }
+
+    /* Check-ins */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 620px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .seg-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .seg-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    input[type="number"], textarea, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #FFFDFE;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--pink);
+      background: #fff;
+    }
+
+    /* Program cards */
+    .prog-card {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 22px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .prog-card.enrolled {
+      border-color: var(--teal);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 100%);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge.main { background: #FFE4EE; color: #BE185D; }
+    .badge.teal { background: #CCFBF1; color: #0F766E; }
+    .badge.blue { background: var(--blue-soft); color: #0369A1; }
+    .badge.coral { background: #FFEDD5; color: #C2410C; }
+
+    /* Stats */
+    .stats-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .stats-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Bottom nav */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-grid {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 16px;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .nav-btn.active {
+      color: var(--pink);
+      background: #FFF0F6;
+    }
+
+    /* Guided Workout Player Overlay */
+    .player-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: linear-gradient(160deg, #FF6B9D 0%, #FF7A6E 48%, #0EA5E9 140%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+    .player-glass {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .timer-big {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+    .adj-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .transport-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .t-btn {
+      border: none;
+      border-radius: 20px;
+      padding: 14px 10px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .t-btn.sec {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+    .t-btn.main {
+      background: #fff;
+      color: var(--pink);
+    }
+
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 class="brand">Balet &amp; Pilates Studio</h1>
+        <p class="brand-sub">178 cm • 62–65 kg • Mala soba • Bez tegova</p>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button id="btnQuickCSV" type="button" class="pill">📥 CSV</button>
+        <button id="btnQuickJSON" type="button" class="pill teal">💾 JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden">✓ Sačuvano</div>
+
+  <main class="wrap">
+    <div id="iframeNotice" class="notice hidden" style="margin-top:12px;">
+      <div>
+        <strong>Savet za čuvanje podataka:</strong> Ako otvaraš aplikaciju unutar Google Sites / iframe-a, pregledač može izolovati memoriju. Za sigurno čuvanje otvori link direktno ili koristi <strong>Netlify Drop + Add to Home Screen</strong> i povremeno <strong>JSON Backup</strong>.
+      </div>
+      <button id="btnDismissNotice" type="button" class="pill" style="padding:4px 9px;">✕</button>
+    </div>
+
+    <!-- ==================== HOME ==================== -->
+    <section id="view-home" class="stack">
+      <div class="hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="hero-tag">★ UPISANI U: <span id="heroProgramTag">12-Nedeljni Balet &amp; Pilates Plan</span></span>
+          <span id="heroLevelBadge" class="hero-tag">Lv. 3 / 10</span>
+        </div>
+        <h2 id="heroDayTitle" class="hero-title">Dan 1 • Bubble Butt &amp; zadnja loža</h2>
+        <p id="heroSubInfo" style="margin:0;font-size:12px;opacity:0.95;"></p>
+
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <strong id="heroDayNum">Dan 1</strong>
+            <span>Trenutni dan</span>
+          </div>
+          <div class="hero-metric">
+            <strong id="heroPct">0%</strong>
+            <span>Napredak</span>
+          </div>
+          <div class="hero-metric">
+            <strong id="heroWorkouts">0/84</strong>
+            <span>Odrađeni treninzi</span>
+          </div>
+        </div>
+
+        <button id="btnStartWorkout" type="button" class="btn-start">
+          ▶ Start Workout (Vođeni tajmer)
+        </button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--pink);text-transform:uppercase;">Nivo težine programa (1–10)</div>
+            <div style="font-size:12px;color:var(--muted);">Automatski skalira serije, ponavljanja i trajanje za svaki sledeći trening.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button id="btnLvlMinus" type="button" class="pill">−</button>
+            <strong id="homeLvlValue" style="min-width:44px;text-align:center;font-size:14px;">Lv. 3</strong>
+            <button id="btnLvlPlus" type="button" class="pill">+</button>
+          </div>
+        </div>
+        <input id="homeLvlRange" type="range" min="1" max="10" value="3" style="width:100%;accent-color:var(--pink);" />
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;">Dani programa</strong>
+          <span id="homeDayProgText" style="font-size:12px;font-weight:700;color:var(--teal);">0/0 vežbi</span>
+        </div>
+        <div id="homeDayStrip" class="h-scroll" style="margin-bottom:12px;"></div>
+        <div id="homeExerciseList" class="stack" style="gap:8px;padding-top:0;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:15px;">💧 Hidratacija (ml)</strong>
+            <div id="waterGoalSub" style="font-size:12px;color:var(--muted);">Cilj: 2.200 ml dnevno</div>
+          </div>
+          <span id="waterPctBadge" class="badge blue">0%</span>
+        </div>
+
+        <div class="water-wrap">
+          <div class="bottle">
+            <div id="waterBottleFill" class="bottle-fill"></div>
+          </div>
+          <div>
+            <div id="waterLabel" style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;">1200 / 2200 ml</div>
+            <div class="bar-track" style="margin:6px 0;">
+              <div id="waterBarFill" class="bar-fill water"></div>
+            </div>
+            <div class="water-grid">
+              <button id="wMinus100" type="button" class="w-btn">-100</button>
+              <button id="wPlus100" type="button" class="w-btn primary">+100</button>
+              <button id="wPlus250" type="button" class="w-btn">+250</button>
+              <button id="wPlus500" type="button" class="w-btn">+500</button>
+              <button id="wReset" type="button" class="w-btn reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong style="display:block;font-size:15px;margin-bottom:10px;">✨ Dnevni Check-in</strong>
+
+        <div id="noSugarToggle" class="ex-item" style="margin-bottom:10px;">
+          <div id="noSugarBox" class="ex-box"></div>
+          <div style="flex:1;">
+            <div class="ex-title">🍬 No Sugar Day</div>
+            <div class="ex-meta">Označi ako danas nisi jela slatko</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div style="border:1px solid var(--border);border-radius:16px;padding:10px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <span style="font-size:11px;font-weight:800;color:var(--muted);">ENERGIJA (1–5)</span>
+              <span id="energyLbl" style="font-size:12px;font-weight:800;color:var(--pink);">4/5</span>
+            </div>
+            <div id="energyGroup" class="seg-5">
+              <button type="button" data-e="1" class="seg-btn">1</button>
+              <button type="button" data-e="2" class="seg-btn">2</button>
+              <button type="button" data-e="3" class="seg-btn">3</button>
+              <button type="button" data-e="4" class="seg-btn">4</button>
+              <button type="button" data-e="5" class="seg-btn">5</button>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:16px;padding:10px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <span style="font-size:11px;font-weight:800;color:var(--muted);">DOMS / UPALA (0–3)</span>
+              <span id="domsLbl" style="font-size:12px;font-weight:800;color:var(--teal);">1 • Blaga</span>
+            </div>
+            <div id="domsGroup" class="seg-4">
+              <button type="button" data-d="0" class="seg-btn">0</button>
+              <button type="button" data-d="1" class="seg-btn">1</button>
+              <button type="button" data-d="2" class="seg-btn">2</button>
+              <button type="button" data-d="3" class="seg-btn">3</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+            <label for="stepsInput" style="font-size:11px;font-weight:800;color:var(--muted);">KORACI</label>
+            <div style="display:flex;gap:5px;">
+              <button id="btnAdd1kSteps" type="button" class="pill" style="padding:4px 9px;font-size:11px;">+1.000</button>
+              <button id="btnAdd10kSteps" type="button" class="pill" style="padding:4px 9px;font-size:11px;">+10.000</button>
+            </div>
+          </div>
+          <input id="stepsInput" type="number" min="0" max="100000" placeholder="npr. 10400" />
+        </div>
+
+        <label for="notesInput" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">BELEŠKA (HRANA, OSEĆAJ, ROBA)</label>
+        <textarea id="notesInput" rows="2" placeholder="Zapiši obroke, fleksibilnost ili utisak..."></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== PROGRAMS ==================== -->
+    <section id="view-programs" class="stack">
+      <div class="card">
+        <span class="badge main">Prioritet + Izazovi</span>
+        <h2 style="margin:6px 0 2px;font-size:21px;font-weight:800;">Svi programi i izazovi</h2>
+        <p style="margin:0;font-size:12px;color:var(--muted);">Izaberi aktivni program ("Upisani u") i podesi nivo težine 1–10 za svaki posebno.</p>
+      </div>
+      <div id="programsList" class="stack" style="padding-top:0;"></div>
+    </section>
+
+    <!-- ==================== STATS ==================== -->
+    <section id="view-stats" class="stack">
+      <div class="card">
+        <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">VREMENSKI FILTER</div>
+        <div id="statsFilterGroup" class="seg-4">
+          <button type="button" data-f="7d" class="seg-btn active">7 dana</button>
+          <button type="button" data-f="30d" class="seg-btn">30 dana</button>
+          <button type="button" data-f="3m" class="seg-btn">3 meseca</button>
+          <button type="button" data-f="all" class="seg-btn">All time</button>
+        </div>
+      </div>
+
+      <div class="stats-4">
+        <div class="stat-box">
+          <div>⏱️</div>
+          <div id="stActiveMin" class="stat-val">0m</div>
+          <div class="stat-lbl">Aktivni minuti</div>
+        </div>
+        <div class="stat-box">
+          <div>✨</div>
+          <div id="stWorkouts" class="stat-val">0</div>
+          <div class="stat-lbl">Treninzi</div>
+        </div>
+        <div class="stat-box">
+          <div>🔥</div>
+          <div id="stStreak" class="stat-val">0</div>
+          <div class="stat-lbl">Niz dana</div>
+        </div>
+        <div class="stat-box">
+          <div>🍬</div>
+          <div id="stNoSugar" class="stat-val">0</div>
+          <div class="stat-lbl">No Sugar dani</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:15px;">Prosek koraka &amp; SVG grafikon</strong>
+          <span id="stAvgSteps" class="badge blue">0 / dan</span>
+        </div>
+        <div id="statsSvgChart"></div>
+      </div>
+
+      <div class="card">
+        <strong style="display:block;font-size:15px;margin-bottom:8px;">Glavni ciljevi (Milestones)</strong>
+        <div id="milestonesBox" class="stack" style="gap:7px;padding-top:0;"></div>
+      </div>
+
+      <div class="card">
+        <strong style="display:block;font-size:15px;margin-bottom:8px;">Istorija završenih treninga</strong>
+        <div id="historyBox" class="stack" style="gap:7px;padding-top:0;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <section id="view-settings" class="stack">
+      <div class="card">
+        <strong style="display:block;font-size:16px;margin-bottom:10px;">⚙️ Personalizacija &amp; Cilj</strong>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="setGoal" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">GLAVNI CILJ</label>
+            <select id="setGoal">
+              <option value="Tone & Lean">Tone &amp; Lean (vitka linija)</option>
+              <option value="Posture & Flexibility">Posture &amp; Flexibility (špaga &amp; balans)</option>
+              <option value="Core & Waist">Core &amp; Waist (11-line &amp; struk)</option>
+              <option value="Energy & Cardio">Energy &amp; Cardio (kondicija)</option>
+            </select>
+          </div>
+          <div>
+            <label for="setWaterGoal" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">DNEVNI CILJ VODE (ML)</label>
+            <input id="setWaterGoal" type="number" min="500" max="6000" step="100" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="setExSec" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">TRAJANJE VEŽBE (30–60S)</label>
+            <input id="setExSec" type="number" min="15" max="120" step="5" />
+          </div>
+          <div>
+            <label for="setRestSec" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">PAUZA IZMEĐU VEŽBI (5–10S)</label>
+            <input id="setRestSec" type="number" min="0" max="30" step="1" />
+          </div>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
+          <input id="setSound" type="checkbox" />
+          WebAudio zvučni signal na kraju vežbe / pauze
+        </label>
+      </div>
+
+      <div class="card">
+        <strong style="display:block;font-size:16px;margin-bottom:8px;">💾 Backup, CSV &amp; Reset</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btnExportJSON" type="button" class="pill teal">Sačuvaj JSON</button>
+          <label class="pill" style="cursor:pointer;">
+            Uvezi JSON
+            <input id="inputImportJSON" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+          <button id="btnExportCSV" type="button" class="pill">Izvezi CSV (Excel)</button>
+          <button id="btnResetAll" type="button" class="pill grad">Resetuj sve</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== GUIDED WORKOUT PLAYER ==================== -->
+  <div id="playerOverlay" class="player-overlay hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div id="plProgLabel" style="font-size:12px;font-weight:800;opacity:0.95;">Workout 1/6</div>
+        <div class="bar-track sm" style="width:160px;margin-top:4px;background:rgba(255,255,255,0.28);">
+          <div id="plBar" class="bar-fill" style="background:#fff;"></div>
+        </div>
+      </div>
+      <button id="btnPlayerClose" type="button" class="adj-btn">✕ Izlaz</button>
+    </div>
+
+    <div id="playerActiveView" class="player-glass" style="text-align:center;margin:14px 0;">
+      <div id="plPhasePill" class="hero-tag" style="margin-bottom:10px;">VEŽBA • LV. 3</div>
+      <h2 id="plExerciseName" style="margin:0;font-size:26px;font-weight:900;">Glute Bridge</h2>
+      <p id="plCue" style="margin:6px 0 14px;font-size:13px;opacity:0.95;">Tighten your abdominal muscles &amp; squeeze glutes.</p>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+        <button id="btnMinus15" type="button" class="adj-btn">−15s</button>
+        <div id="plTimer" class="timer-big">00:35</div>
+        <button id="btnPlus15" type="button" class="adj-btn">+15s</button>
+      </div>
+
+      <div id="plScaledInfo" style="margin-top:10px;font-size:12px;font-weight:700;opacity:0.92;"></div>
+
+      <div class="transport-row">
+        <button id="btnPrevEx" type="button" class="t-btn sec">|&lt;</button>
+        <button id="btnPauseEx" type="button" class="t-btn main">❚❚</button>
+        <button id="btnSkipEx" type="button" class="t-btn sec">&gt;|</button>
+      </div>
+    </div>
+
+    <div id="playerDoneView" class="player-glass hidden" style="text-align:center;margin:14px 0;">
+      <div style="font-size:44px;">🎉</div>
+      <h2 style="margin:8px 0 4px;font-size:26px;font-weight:900;">Trening završen!</h2>
+      <p id="plDoneSummary" style="margin:0 0 16px;font-size:13px;opacity:0.95;"></p>
+      <button id="btnFinishSave" type="button" class="btn-start">Sačuvaj u istoriju &amp; zatvori</button>
+    </div>
+
+    <div id="plNextPreview" style="text-align:center;font-size:12px;font-weight:700;opacity:0.92;"></div>
+  </div>
+
+  <nav>
+    <div class="nav-grid">
+      <button type="button" data-tab="home" class="nav-btn active"><span>🏠</span><span>Početna</span></button>
+      <button type="button" data-tab="programs" class="nav-btn"><span>🪷</span><span>Programi</span></button>
+      <button type="button" data-tab="stats" class="nav-btn"><span>📊</span><span>Statistika</span></button>
+      <button type="button" data-tab="settings" class="nav-btn"><span>⚙️</span><span>Podešavanja</span></button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'balet_pilates_studio_v1';
+      const DOMS_TXT = ['0 • Bez upale', '1 • Blaga', '2 • Srednja', '3 • Jaka'];
+
+      const PROGRAMS = [
+        { id: 'main12', name: '12-Nedeljni Balet & Pilates Plan', days: 84, badge: 'GLAVNI PLAN', badgeClass: 'main', color: 'pink', desc: 'Prioritetni plan za vitku liniju, bubble butt, špagu, 5 sklekova i stoj na glavi.' },
+        { id: 'flex14', name: '2-Week Flexibility Challenge', days: 14, badge: '14 DANA', badgeClass: 'teal', color: 'teal', desc: 'Dnevno istezanje zadnje lože, kukova i špage uz pojas od bademantila.' },
+        { id: 'pilates21', name: '3-Week Pilates Sculpt', days: 21, badge: '21 DAN', badgeClass: 'blue', color: 'blue', desc: 'Duboki stomak, uži struk i baletska kontrola bez napucavanja.' },
+        { id: 'cardio10', name: '10-Day Low-Impact Cardio', days: 10, badge: '10 DANA', badgeClass: 'coral', color: 'coral', desc: 'Tihi kardio bez skakanja prilagođen maloj sobi.' },
+        { id: 'butt7', name: '7-Day Bubble Butt Boost', days: 7, badge: '7 DANA', badgeClass: 'main', color: 'pink', desc: 'Fokus na gluteus i zadnju ložu sa progresivnim serijama.' },
+        { id: 'waist14', name: '14-Day Tiny Waist & Posture', days: 14, badge: '14 DANA', badgeClass: 'teal', color: 'teal', desc: 'Stomach vacuum, bočni plank i poravnanje ramena i kičme.' },
+        { id: 'invert21', name: '21-Day Handstand & Headstand Prep', days: 21, badge: '21 DAN', badgeClass: 'blue', color: 'blue', desc: 'Postepena priprema za dolphin pose, headstand uz zid i balans.' }
+      ];
+
+      const MILESTONES = [
+        { id: 'split', emoji: '🧘🏻‍♀️', label: 'Spuštanje u špagu' },
+        { id: 'pushups', emoji: '💪', label: '5 pravilnih sklekova' },
+        { id: 'headstand', emoji: '🤸🏻‍♀️', label: 'Headstand uz zid' },
+        { id: 'abs11', emoji: '✨', label: '11-line stomak' },
+        { id: 'toes', emoji: '🦶', label: 'Prsti na nogama bez savijanja' }
+      ];
+
+      function getExercisesForProgramDay(progId, day) {
+        const dIdx = (day - 1) % 7;
+        const wk = Math.ceil(day / 7);
+        const cues = {
+          glute: 'Tighten your abdominal muscles & squeeze glutes.',
+          core: 'Draw ribs gently down; keep lower back quiet.',
+          flex: 'Breathe slowly into the stretch; never bounce.',
+          cardio: 'Light quiet steps; stay tall and engaged.',
+          invert: 'Stack shoulders over elbows; keep neck relaxed.'
+        };
+        if (progId === 'flex14' || progId === 'invert21') {
+          const isInv = progId === 'invert21';
+          return [
+            { name: isInv ? 'Dolphin Pose Hold' : 'Forward Fold (pojas)', sets: 3, reps: isInv ? '25-45s' : '30-45s', cue: isInv ? cues.invert : cues.flex },
+            { name: isInv ? 'Wall Hollow Body Hold' : 'Half Split (zadnja loža)', sets: 3, reps: '20-35s / strana', cue: cues.core },
+            { name: isInv ? 'Headstand Prep uz zid' : 'Butterfly Kukovi', sets: 3, reps: '20-40s', cue: cues.invert },
+            { name: isInv ? 'Shoulder Taps Plank' : 'Aktivna Špaga', sets: 2, reps: '20-35s / strana', cue: cues.flex }
+          ];
+        }
+        if (progId === 'pilates21' || progId === 'waist14') {
+          return [
+            { name: 'Dead Bug (11-line)', sets: 3, reps: `${10 + (day % 6)} / strana`, cue: cues.core },
+            { name: 'Stomach Vacuum', sets: 3, reps: `${15 + (day % 10)}s`, cue: 'Pull navel softly toward spine.' },
+            { name: 'Side Plank Hold', sets: 3, reps: `${20 + (day % 15)}s / strana`, cue: cues.core },
+            { name: 'Lean Arm Circles', sets: 3, reps: '35s', cue: 'Long arms, relaxed shoulders.' }
+          ];
+        }
+        if (progId === 'cardio10') {
+          return [
+            { name: 'Marching High Knees', sets: 4, reps: '35s', cue: cues.cardio },
+            { name: 'Knee-to-Elbow Twist', sets: 4, reps: '35s', cue: cues.core },
+            { name: 'Shadow Boxing', sets: 4, reps: '40s', cue: cues.cardio },
+            { name: 'Slow Mountain Climbers', sets: 3, reps: '30s', cue: cues.cardio }
+          ];
+        }
+        if (progId === 'butt7') {
+          return [
+            { name: 'Glute Bridge (stisak)', sets: 4, reps: `${14 + day}`, cue: cues.glute },
+            { name: 'Donkey Kicks', sets: 4, reps: `${12 + day} / noga`, cue: cues.glute },
+            { name: 'Fire Hydrants', sets: 3, reps: `${12 + day} / noga`, cue: cues.glute },
+            { name: 'Clamshells na krevetu', sets: 3, reps: '16 / strana', cue: cues.glute }
+          ];
+        }
+        // Main 12-week plan rotation
+        const sets = wk <= 3 ? 3 : wk <= 8 ? 4 : 5;
+        if (dIdx === 0 || dIdx === 3) {
+          return [
+            { name: 'Glute Bridge (stisak)', sets, reps: `${14 + wk}`, cue: cues.glute },
+            { name: 'Single-Leg Glute Bridge', sets: 3, reps: `${8 + wk} / noga`, cue: cues.glute },
+            { name: 'Donkey Kicks', sets, reps: `${12 + wk} / noga`, cue: cues.glute },
+            { name: 'Istezanje zadnje lože (pojas)', sets: 2, reps: '30s / noga', cue: cues.flex }
+          ];
+        }
+        if (dIdx === 1 || dIdx === 4) {
+          return [
+            { name: 'Dead Bug (11-line)', sets, reps: `${10 + wk} / strana`, cue: cues.core },
+            { name: 'Stomach Vacuum', sets: 3, reps: '20s', cue: cues.core },
+            { name: 'Sklekovi (krevet / kolena)', sets: 3, reps: '5 ponavljanja', cue: 'Keep core tight, lower smoothly.' },
+            { name: 'Side Plank', sets: 3, reps: '25s / strana', cue: cues.core }
+          ];
+        }
+        return [
+          { name: 'Forward Fold (pojas)', sets: 3, reps: '30s', cue: cues.flex },
+          { name: 'Half Split / Špaga Prep', sets: 2, reps: '30s / strana', cue: cues.flex },
+          { name: 'Dolphin / Headstand Prep', sets: 3, reps: '25s', cue: cues.invert },
+          { name: 'Legs Up the Wall', sets: 1, reps: '3 min', cue: cues.flex }
+        ];
+      }
+
+      function defaultState() {
+        return {
+          activeProgramId: 'main12',
+          levels: { main12: 3, flex14: 2, pilates21: 3, cardio10: 2, butt7: 3, waist14: 2, invert21: 1 },
+          selectedDay: { main12: 1 },
+          settings: { goal: 'Tone & Lean', waterGoalMl: 2200, exerciseSec: 35, restSec: 8, sound: true },
+          days: {
+            main12_d1: { completed: [true, true, false, false], steps: '10400', waterMl: 1200, noSugar: false, energy: 4, doms: 1, notes: 'Prvi dan — 10.400 koraka, bez stresa.' }
+          },
+          history: [],
+          milestones: { split: false, pushups: false, headstand: false, abs11: false, toes: false }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const base = defaultState();
+            return {
+              ...base,
+              ...parsed,
+              levels: { ...base.levels, ...(parsed.levels || {}) },
+              selectedDay: { ...base.selectedDay, ...(parsed.selectedDay || {}) },
+              settings: { ...base.settings, ...(parsed.settings || {}) },
+              days: { ...base.days, ...(parsed.days || {}) },
+              milestones: { ...base.milestones, ...(parsed.milestones || {}) },
+              history: Array.isArray(parsed.history) ? parsed.history : []
+            };
+          }
+        } catch (e) {}
+        return defaultState();
+      }
+
+      let state = loadState();
+      let activeTab = 'home';
+      let statsFilter = '7d';
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg || '✓ Sačuvano';
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 1300);
+      }
+
+      function getProg(id) {
+        return PROGRAMS.find(p => p.id === id) || PROGRAMS[0];
+      }
+
+      function getDayRec(progId, day) {
+        const key = `${progId}_d${day}`;
+        const len = getExercisesForProgramDay(progId, day).length;
+        if (!state.days[key]) {
+          state.days[key] = { completed: Array(len).fill(false), steps: '', waterMl: 0, noSugar: false, energy: 3, doms: 0, notes: '' };
+        }
+        const r = state.days[key];
+        if (!Array.isArray(r.completed) || r.completed.length !== len) {
+          const prev = Array.isArray(r.completed) ? r.completed : [];
+          r.completed = Array.from({ length: len }, (_, i) => Boolean(prev[i]));
+        }
+        return r;
+      }
+
+      function scaleReps(baseReps, level) {
+        const mult = (0.75 + (level - 1) * 0.12).toFixed(2);
+        return `${baseReps} (×${mult})`;
+      }
+
+      function calcProgramStats(prog) {
+        let doneDays = 0;
+        for (let d = 1; d <= prog.days; d++) {
+          const r = state.days[`${prog.id}_d${d}`];
+          if (r && Array.isArray(r.completed) && r.completed.some(Boolean)) doneDays++;
+        }
+        const pct = Math.round((doneDays / prog.days) * 100);
+        return { doneDays, totalDays: prog.days, pct };
+      }
+
+      // Tabs
+      function setTab(tab) {
+        activeTab = tab;
+        ['home', 'programs', 'stats', 'settings'].forEach(t => {
+          document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        if (tab === 'home') renderHome();
+        if (tab === 'programs') renderPrograms();
+        if (tab === 'stats') renderStats();
+        if (tab === 'settings') renderSettings();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+      function renderHome() {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        const lvl = state.levels[prog.id] || 3;
+        const pStats = calcProgramStats(prog);
+        const exList = getExercisesForProgramDay(prog.id, day);
+        const rec = getDayRec(prog.id, day);
+
+        document.getElementById('heroProgramTag').textContent = prog.name;
+        document.getElementById('heroLevelBadge').textContent = `Lv. ${lvl} / 10`;
+        document.getElementById('heroDayTitle').textContent = `Dan ${day} • ${prog.badge}`;
+        document.getElementById('heroSubInfo').textContent = `Fokus: ${state.settings.goal} • Tajmer: ${state.settings.exerciseSec}s / pauza ${state.settings.restSec}s`;
+        document.getElementById('heroDayNum').textContent = `Dan ${day}`;
+        document.getElementById('heroPct').textContent = `${pStats.pct}%`;
+        document.getElementById('heroWorkouts').textContent = `${pStats.doneDays}/${pStats.totalDays}`;
+
+        document.getElementById('homeLvlValue').textContent = `Lv. ${lvl}`;
+        document.getElementById('homeLvlRange').value = lvl;
+
+        // Day strip
+        const strip = document.getElementById('homeDayStrip');
+        strip.innerHTML = '';
+        for (let d = 1; d <= prog.days; d++) {
+          const r = state.days[`${prog.id}_d${d}`];
+          const hasDone = r && Array.isArray(r.completed) && r.completed.some(Boolean);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = `day-chip ${d === day ? 'active' : ''} ${hasDone ? 'done-dot' : ''}`;
+          chip.textContent = `D${d}`;
+          chip.addEventListener('click', () => {
+            state.selectedDay[prog.id] = d;
+            save();
+            renderHome();
+          });
+          strip.appendChild(chip);
+        }
+
+        // Exercise checklist
+        const listEl = document.getElementById('homeExerciseList');
+        listEl.innerHTML = '';
+        let checkedCnt = 0;
+        exList.forEach((ex, i) => {
+          const checked = Boolean(rec.completed[i]);
+          if (checked) checkedCnt++;
+          const row = document.createElement('div');
+          row.className = `ex-item ${checked ? 'checked' : ''}`;
+          row.innerHTML = `
+            <div class="ex-box">${checked ? '✓' : ''}</div>
+            <div style="flex:1;">
+              <div class="ex-title">${ex.name}</div>
+              <div class="ex-meta">${Math.max(1, Math.round(ex.sets * (0.85 + lvl * 0.08)))} serije • ${scaleReps(ex.reps, lvl)}</div>
+            </div>
+          `;
+          row.addEventListener('click', () => {
+            rec.completed[i] = !rec.completed[i];
+            save();
+            toast('✓ Sačuvano');
+            renderHome();
+          });
+          listEl.appendChild(row);
+        });
+        document.getElementById('homeDayProgText').textContent = `${checkedCnt}/${exList.length} vežbi`;
+
+        // Hydration
+        const goal = Math.max(500, parseInt(state.settings.waterGoalMl, 10) || 2200);
+        const ml = Math.max(0, parseInt(rec.waterMl, 10) || 0);
+        const pct = Math.min(100, Math.round((ml / goal) * 100));
+        document.getElementById('waterGoalSub').textContent = `Cilj: ${goal.toLocaleString('sr-RS')} ml dnevno`;
+        document.getElementById('waterLabel').textContent = `${ml} / ${goal} ml`;
+        document.getElementById('waterPctBadge').textContent = `${pct}%`;
+        document.getElementById('waterBarFill').style.width = `${pct}%`;
+        document.getElementById('waterBottleFill').style.height = `${pct}%`;
+
+        // Check-ins
+        const nsBox = document.getElementById('noSugarBox');
+        nsBox.textContent = rec.noSugar ? '✓' : '';
+        nsBox.style.background = rec.noSugar ? 'var(--teal)' : '#fff';
+        nsBox.style.borderColor = rec.noSugar ? 'var(--teal)' : 'var(--pink-soft)';
+        document.getElementById('noSugarToggle').classList.toggle('checked', Boolean(rec.noSugar));
+
+        document.querySelectorAll('#energyGroup .seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.e) === Number(rec.energy || 3)));
+        document.getElementById('energyLbl').textContent = `${rec.energy || 3}/5`;
+
+        const dVal = Number(rec.doms || 0);
+        document.querySelectorAll('#domsGroup .seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.d) === dVal));
+        document.getElementById('domsLbl').textContent = DOMS_TXT[dVal] || DOMS_TXT[0];
+
+        document.getElementById('stepsInput').value = rec.steps || '';
+        document.getElementById('notesInput').value = rec.notes || '';
+      }
+
+      function renderPrograms() {
+        const box = document.getElementById('programsList');
+        box.innerHTML = '';
+        PROGRAMS.forEach(p => {
+          const isEnrolled = state.activeProgramId === p.id;
+          const st = calcProgramStats(p);
+          const lvl = state.levels[p.id] || 3;
+          const card = document.createElement('div');
+          card.className = `prog-card ${isEnrolled ? 'enrolled' : ''}`;
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge ${p.badgeClass}">${p.badge}</span>
+              <span style="font-size:12px;font-weight:800;color:var(--teal);">${st.pct}% (${st.doneDays}/${st.totalDays}d)</span>
+            </div>
+            <h3 style="margin:8px 0 3px;font-size:17px;font-weight:800;">${p.name}</h3>
+            <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">${p.desc}</p>
+            <div class="bar-track sm" style="margin-bottom:10px;"><div class="bar-fill" style="width:${st.pct}%;"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;">
+                Nivo:
+                <select data-lvl-prog="${p.id}" style="width:auto;padding:5px 9px;border-radius:12px;">
+                  ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${n === lvl ? 'selected' : ''}>Lv. ${n}</option>`).join('')}
+                </select>
+              </label>
+              <button data-enroll="${p.id}" type="button" class="pill ${isEnrolled ? 'teal' : 'grad'}">
+                ${isEnrolled ? '✓ Upisani u ovaj' : 'Upiši se'}
+              </button>
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('[data-lvl-prog]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            state.levels[sel.dataset.lvlProg] = Number(sel.value);
+            save();
+            toast(`Nivo postavljen na Lv. ${sel.value}`);
+          });
+        });
+        box.querySelectorAll('[data-enroll]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeProgramId = btn.dataset.enroll;
+            save();
+            toast('Aktivan program promenjen');
+            setTab('home');
+          });
+        });
+      }
+
+      function renderStats() {
+        const limit = statsFilter === '7d' ? 7 : statsFilter === '30d' ? 30 : statsFilter === '3m' ? 90 : 9999;
+        const histFiltered = state.history.slice(0, limit);
+        const totalMin = histFiltered.reduce((s, h) => s + (Number(h.minutes) || 0), 0);
+
+        let workouts = histFiltered.length;
+        let noSugarDays = 0;
+        const stepsArr = [];
+        Object.values(state.days).forEach(r => {
+          if (r.noSugar) noSugarDays++;
+          const st = parseInt(r.steps, 10);
+          if (Number.isFinite(st) && st > 0) stepsArr.push(st);
+        });
+        if (!workouts) {
+          workouts = Object.values(state.days).filter(r => Array.isArray(r.completed) && r.completed.some(Boolean)).length;
+        }
+        const avgSteps = stepsArr.length ? Math.round(stepsArr.reduce((a, b) => a + b, 0) / stepsArr.length) : 0;
+
+        document.getElementById('stActiveMin').textContent = `${totalMin}m`;
+        document.getElementById('stWorkouts').textContent = workouts;
+        document.getElementById('stStreak').textContent = Math.max(1, workouts);
+        document.getElementById('stNoSugar').textContent = noSugarDays;
+        document.getElementById('stAvgSteps').textContent = `${avgSteps.toLocaleString('sr-RS')} / dan`;
+
+        // SVG Chart
+        const bars = [];
+        for (let i = 0; i < 7; i++) {
+          const r = state.days[`main12_d${i + 1}`] || {};
+          const st = parseInt(r.steps, 10) || 0;
+          const h = Math.max(8, Math.min(76, Math.round((st / 10000) * 76)));
+          const x = 18 + i * 46;
+          const y = 86 - h;
+          bars.push(`<rect x="${x}" y="${y}" width="26" height="${h}" rx="7" fill="${i % 2 === 0 ? '#FF6B9D' : '#14B8A6'}" /><text x="${x + 13}" y="102" text-anchor="middle" font-size="10" fill="#64748B">D${i + 1}</text>`);
+        }
+        document.getElementById('statsSvgChart').innerHTML = `<svg viewBox="0 0 340 110" style="width:100%;height:auto;display:block;">${bars.join('')}</svg>`;
+
+        // Milestones
+        const mBox = document.getElementById('milestonesBox');
+        mBox.innerHTML = '';
+        MILESTONES.forEach(m => {
+          const done = Boolean(state.milestones[m.id]);
+          const row = document.createElement('div');
+          row.className = `ex-item ${done ? 'checked' : ''}`;
+          row.innerHTML = `<div class="ex-box">${done ? '✓' : ''}</div><span>${m.emoji}</span><strong style="font-size:13px;">${m.label}</strong>`;
+          row.addEventListener('click', () => {
+            state.milestones[m.id] = !done;
+            save();
+            renderStats();
+          });
+          mBox.appendChild(row);
+        });
+
+        // History
+        const hBox = document.getElementById('historyBox');
+        if (!state.history.length) {
+          hBox.innerHTML = '<div style="font-size:12px;color:var(--muted);">Još nema završenih sesija u tajmeru. Klikni "Start Workout" na Početnoj!</div>';
+        } else {
+          hBox.innerHTML = state.history.slice(0, 12).map(h => `
+            <div style="border:1px solid var(--border);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:13px;font-weight:700;">${h.programName} • Dan ${h.day}</div>
+                <div style="font-size:11px;color:var(--muted);">Lv. ${h.level} • ${h.minutes} min</div>
+              </div>
+              <span class="badge teal">✓</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderSettings() {
+        document.getElementById('setGoal').value = state.settings.goal;
+        document.getElementById('setWaterGoal').value = state.settings.waterGoalMl;
+        document.getElementById('setExSec').value = state.settings.exerciseSec;
+        document.getElementById('setRestSec').value = state.settings.restSec;
+        document.getElementById('setSound').checked = Boolean(state.settings.sound);
+      }
+
+      // Water & Check-in handlers
+      function changeWater(delta) {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        const rec = getDayRec(prog.id, day);
+        rec.waterMl = Math.max(0, Math.min(8000, (parseInt(rec.waterMl, 10) || 0) + delta));
+        save();
+        renderHome();
+        toast(`Voda: ${rec.waterMl} ml`);
+      }
+      document.getElementById('wMinus100').addEventListener('click', () => changeWater(-100));
+      document.getElementById('wPlus100').addEventListener('click', () => changeWater(100));
+      document.getElementById('wPlus250').addEventListener('click', () => changeWater(250));
+      document.getElementById('wPlus500').addEventListener('click', () => changeWater(500));
+      document.getElementById('wReset').addEventListener('click', () => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        getDayRec(prog.id, day).waterMl = 0;
+        save();
+        renderHome();
+      });
+
+      function setLevel(val) {
+        const clamped = Math.max(1, Math.min(10, Number(val) || 1));
+        state.levels[state.activeProgramId] = clamped;
+        save();
+        renderHome();
+      }
+      document.getElementById('homeLvlRange').addEventListener('input', e => setLevel(e.target.value));
+      document.getElementById('btnLvlMinus').addEventListener('click', () => setLevel((state.levels[state.activeProgramId] || 3) - 1));
+      document.getElementById('btnLvlPlus').addEventListener('click', () => setLevel((state.levels[state.activeProgramId] || 3) + 1));
+
+      document.getElementById('noSugarToggle').addEventListener('click', () => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        const rec = getDayRec(prog.id, day);
+        rec.noSugar = !rec.noSugar;
+        save();
+        renderHome();
+        toast(rec.noSugar ? '🍬 No Sugar Day!' : 'Uklonjeno');
+      });
+
+      document.querySelectorAll('#energyGroup .seg-btn').forEach(b => b.addEventListener('click', () => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        getDayRec(prog.id, day).energy = Number(b.dataset.e);
+        save();
+        renderHome();
+      }));
+
+      document.querySelectorAll('#domsGroup .seg-btn').forEach(b => b.addEventListener('click', () => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        getDayRec(prog.id, day).doms = Number(b.dataset.d);
+        save();
+        renderHome();
+      }));
+
+      document.getElementById('btnAdd1kSteps').addEventListener('click', () => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        const rec = getDayRec(prog.id, day);
+        rec.steps = String((parseInt(rec.steps, 10) || 0) + 1000);
+        save();
+        renderHome();
+      });
+      document.getElementById('btnAdd10kSteps').addEventListener('click', () => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        const rec = getDayRec(prog.id, day);
+        rec.steps = String((parseInt(rec.steps, 10) || 0) + 10000);
+        save();
+        renderHome();
+      });
+      document.getElementById('stepsInput').addEventListener('input', e => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        getDayRec(prog.id, day).steps = e.target.value;
+        save();
+      });
+      document.getElementById('notesInput').addEventListener('input', e => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        getDayRec(prog.id, day).notes = e.target.value;
+        save();
+      });
+
+      document.querySelectorAll('#statsFilterGroup .seg-btn').forEach(b => b.addEventListener('click', () => {
+        statsFilter = b.dataset.f;
+        document.querySelectorAll('#statsFilterGroup .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.f === statsFilter));
+        renderStats();
+      }));
+
+      // Settings handlers
+      ['setGoal', 'setWaterGoal', 'setExSec', 'setRestSec', 'setSound'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          state.settings.goal = document.getElementById('setGoal').value;
+          state.settings.waterGoalMl = Math.max(500, parseInt(document.getElementById('setWaterGoal').value, 10) || 2200);
+          state.settings.exerciseSec = Math.max(15, parseInt(document.getElementById('setExSec').value, 10) || 35);
+          state.settings.restSec = Math.max(0, parseInt(document.getElementById('setRestSec').value, 10) || 8);
+          state.settings.sound = document.getElementById('setSound').checked;
+          save();
+          toast('Podešavanja sačuvana ✓');
+        });
+      });
+
+      // Guided Workout Player
+      let plQueue = [], plIndex = 0, plMode = 'work', plLeft = 35, plPaused = false, plTimerId = null, plElapsedSec = 0;
+
+      function playBeep(freq = 660) {
+        if (!state.settings.sound) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.38);
+        } catch (e) {}
+      }
+
+      function stopPlayerInterval() {
+        clearInterval(plTimerId);
+        plTimerId = null;
+      }
+
+      function updatePlayerUI() {
+        const total = plQueue.length;
+        document.getElementById('plProgLabel').textContent = `Workout ${Math.min(plIndex + 1, total)}/${total}`;
+        document.getElementById('plBar').style.width = `${total ? Math.round(((plIndex + (plMode === 'rest' ? 0.5 : 0)) / total) * 100) : 0}%`;
+
+        const cur = plQueue[plIndex];
+        const lvl = state.levels[state.activeProgramId] || 3;
+        const m = String(Math.floor(plLeft / 60)).padStart(2, '0');
+        const s = String(plLeft % 60).padStart(2, '0');
+        document.getElementById('plTimer').textContent = `${m}:${s}`;
+        document.getElementById('btnPauseEx').textContent = plPaused ? '▶' : '❚❚';
+
+        if (plMode === 'rest') {
+          document.getElementById('plPhasePill').textContent = 'PAUZA • ODMOR';
+          document.getElementById('plExerciseName').textContent = 'Kratak odmor';
+          document.getElementById('plCue').textContent = 'Udahni duboko i opusti ramena.';
+          document.getElementById('plScaledInfo').textContent = '';
+        } else if (cur) {
+          document.getElementById('plPhasePill').textContent = `VEŽBA • LV. ${lvl}`;
+          document.getElementById('plExerciseName').textContent = cur.name;
+          document.getElementById('plCue').textContent = cur.cue;
+          document.getElementById('plScaledInfo').textContent = `${cur.sets} serije • ${scaleReps(cur.reps, lvl)}`;
+        }
+        const next = plQueue[plIndex + 1];
+        document.getElementById('plNextPreview').textContent = next ? `Sledeće: ${next.name}` : 'Poslednja vežba u nizu';
+      }
+
+      function startPlayerTick() {
+        stopPlayerInterval();
+        plTimerId = setInterval(() => {
+          if (plPaused) return;
+          plElapsedSec++;
+          if (plLeft > 1) {
+            plLeft--;
+            updatePlayerUI();
+            return;
+          }
+          playBeep(plMode === 'work' ? 587 : 784);
+          if (plMode === 'work' && plIndex < plQueue.length - 1 && state.settings.restSec > 0) {
+            plMode = 'rest';
+            plLeft = state.settings.restSec;
+            updatePlayerUI();
+          } else if (plIndex < plQueue.length - 1) {
+            plIndex++;
+            plMode = 'work';
+            plLeft = state.settings.exerciseSec;
+            updatePlayerUI();
+          } else {
+            stopPlayerInterval();
+            document.getElementById('playerActiveView').classList.add('hidden');
+            document.getElementById('playerDoneView').classList.remove('hidden');
+            document.getElementById('plDoneSummary').textContent = `Završeno ${plQueue.length} vežbi za ~${Math.max(1, Math.round(plElapsedSec / 60))} min.`;
+          }
+        }, 1000);
+      }
+
+      document.getElementById('btnStartWorkout').addEventListener('click', () => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        plQueue = getExercisesForProgramDay(prog.id, day);
+        plIndex = 0;
+        plMode = 'work';
+        plLeft = state.settings.exerciseSec;
+        plPaused = false;
+        plElapsedSec = 0;
+        document.getElementById('playerActiveView').classList.remove('hidden');
+        document.getElementById('playerDoneView').classList.add('hidden');
+        document.getElementById('playerOverlay').classList.remove('hidden');
+        updatePlayerUI();
+        startPlayerTick();
+      });
+
+      document.getElementById('btnMinus15').addEventListener('click', () => { plLeft = Math.max(5, plLeft - 15); updatePlayerUI(); });
+      document.getElementById('btnPlus15').addEventListener('click', () => { plLeft = Math.min(300, plLeft + 15); updatePlayerUI(); });
+      document.getElementById('btnPauseEx').addEventListener('click', () => { plPaused = !plPaused; updatePlayerUI(); });
+      document.getElementById('btnPrevEx').addEventListener('click', () => {
+        if (plIndex > 0) { plIndex--; plMode = 'work'; plLeft = state.settings.exerciseSec; updatePlayerUI(); }
+      });
+      document.getElementById('btnSkipEx').addEventListener('click', () => {
+        if (plIndex < plQueue.length - 1) { plIndex++; plMode = 'work'; plLeft = state.settings.exerciseSec; updatePlayerUI(); }
+        else {
+          stopPlayerInterval();
+          document.getElementById('playerActiveView').classList.add('hidden');
+          document.getElementById('playerDoneView').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnPlayerClose').addEventListener('click', () => {
+        stopPlayerInterval();
+        document.getElementById('playerOverlay').classList.add('hidden');
+      });
+
+      document.getElementById('btnFinishSave').addEventListener('click', () => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        const rec = getDayRec(prog.id, day);
+        rec.completed = rec.completed.map(() => true);
+        state.history.unshift({
+          programId: prog.id,
+          programName: prog.name,
+          day,
+          level: state.levels[prog.id] || 3,
+          minutes: Math.max(1, Math.round(plElapsedSec / 60)),
+          at: new Date().toISOString()
+        });
+        save();
+        document.getElementById('playerOverlay').classList.add('hidden');
+        renderHome();
+        toast('Trening sačuvan u istoriju ✓');
+      });
+
+      // Export / Import / Reset
+      function exportJSON() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'Balet_Pilates_Studio_Backup.json';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      }
+      function exportCSV() {
+        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = [['Program', 'Dan', 'Koraci', 'Voda (ml)', 'No Sugar', 'Energija', 'DOMS', 'Beleske'].map(esc).join(',')];
+        PROGRAMS.forEach(p => {
+          for (let d = 1; d <= p.days; d++) {
+            const r = state.days[`${p.id}_d${d}`];
+            if (!r) continue;
+            rows.push([p.name, d, r.steps || '', r.waterMl || 0, r.noSugar ? 'DA' : 'NE', r.energy || '', r.doms ?? '', r.notes || ''].map(esc).join(','));
+          }
+        });
+        const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'Balet_Pilates_Studio.csv';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btnQuickJSON').addEventListener('click', exportJSON);
+      document.getElementById('btnExportJSON').addEventListener('click', exportJSON);
+      document.getElementById('btnQuickCSV').addEventListener('click', exportCSV);
+      document.getElementById('btnExportCSV').addEventListener('click', exportCSV);
+
+      document.getElementById('inputImportJSON').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            state = { ...defaultState(), ...JSON.parse(r.result) };
+            save();
+            setTab(activeTab);
+            toast('Backup uvezen ✓');
+          } catch (err) { toast('Greška u JSON fajlu'); }
+        };
+        r.readAsText(f);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        state = defaultState();
+        save();
+        setTab('home');
+        toast('Resetovano');
+      });
+
+      // Iframe / Google Sites notice
+      try {
+        if (window.self !== window.top) {
+          document.getElementById('iframeNotice').classList.remove('hidden');
+        }
+      } catch (e) {
+        document.getElementById('iframeNotice').classList.remove('hidden');
+      }
+      document.getElementById('btnDismissNotice').addEventListener('click', () => {
+        document.getElementById('iframeNotice').classList.add('hidden');
+      });
+
+      setTab('home');
+    })();
+  </script>
+</body>
+</html>
