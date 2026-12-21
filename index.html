@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Balet & Pilates Studio" />
   <title>Balet &amp; Pilates Studio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --pink: #FF6B9D;
@@ -1662,4 +1663,173 @@
     })();
   </script>
 </body>
+  <!-- ===== SUPABASE CLOUD LOGIN & SYNC ===== -->
+<style>
+  #cloud-bar {
+    position: fixed; top: 10px; right: 10px; z-index: 9998;
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    padding: 6px 10px; border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    font-family: system-ui, -apple-system, sans-serif; font-size: 12px;
+    border: 1px solid #ffd6e5;
+  }
+  #cloud-bar button {
+    border: none; border-radius: 999px; padding: 5px 10px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    background: linear-gradient(135deg, #ff6b9d, #ff7a6e); color: #fff;
+  }
+  #cloud-modal {
+    position: fixed; inset: 0; z-index: 9999; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.35); backdrop-filter: blur(4px);
+    padding: 16px; font-family: system-ui, -apple-system, sans-serif;
+  }
+  #cloud-modal.open { display: flex; }
+  .cloud-card {
+    background: #fff; border-radius: 20px; padding: 22px; width: 100%; max-width: 340px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18); border: 1px solid #ffe4ee;
+  }
+  .cloud-card h3 { margin: 0 0 6px; font-size: 18px; color: #1f2937; }
+  .cloud-card p { margin: 0 0 14px; font-size: 13px; color: #6b7280; }
+  .cloud-card input {
+    width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px;
+    border: 1px solid #e5e7eb; border-radius: 12px; font-size: 14px;
+  }
+  .cloud-actions { display: flex; gap: 8px; margin-top: 6px; }
+  .cloud-actions button {
+    flex: 1; border: none; border-radius: 12px; padding: 10px;
+    font-weight: 600; font-size: 14px; cursor: pointer;
+  }
+  .btn-primary { background: linear-gradient(135deg, #ff6b9d, #14b8a6); color: #fff; }
+  .btn-secondary { background: #f3f4f6; color: #374151; }
+  #cloud-msg { margin-top: 10px; font-size: 12px; color: #0f766e; min-height: 16px; }
+</style>
+
+<div id="cloud-bar">
+  <span id="cloud-status">☁️ Nisi prijavljena</span>
+  <button id="cloud-btn" onclick="openCloudModal()">Prijava</button>
+</div>
+
+<div id="cloud-modal">
+  <div class="cloud-card">
+    <h3>☁️ Cloud čuvanje</h3>
+    <p>Prijavi se da bi ti se napredak čuvao i sinhronizovao između iPhone-a i laptopa.</p>
+    <input id="cloud-email" type="email" placeholder="Tvoj email" autocomplete="email" />
+    <input id="cloud-pass" type="password" placeholder="Lozinka (min. 6 znakova)" autocomplete="current-password" />
+    <div class="cloud-actions">
+      <button class="btn-primary" onclick="cloudSignIn()">Prijavi se</button>
+      <button class="btn-secondary" onclick="cloudSignUp()">Napravi nalog</button>
+    </div>
+    <div id="cloud-msg"></div>
+    <div class="cloud-actions" style="margin-top:10px;">
+      <button class="btn-secondary" onclick="closeCloudModal()">Zatvori</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://ydmxnzqihokmeyxrwksa.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_QB6aHVUVpgGyNHfa8T_23w_doCkDI5R";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function openCloudModal() {
+    document.getElementById("cloud-modal").classList.add("open");
+  }
+  function closeCloudModal() {
+    document.getElementById("cloud-modal").classList.remove("open");
+  }
+  function setCloudMsg(txt, isErr) {
+    const el = document.getElementById("cloud-msg");
+    el.textContent = txt;
+    el.style.color = isErr ? "#e11d48" : "#0f766e";
+  }
+
+  // Prikuplja sve iz localStorage-a i šalje u Supabase
+  async function syncUp() {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return;
+    const dump = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && !k.startsWith("sb-")) dump[k] = localStorage.getItem(k);
+    }
+    const { error } = await sb.from("user_planners").upsert({
+      user_id: user.id,
+      payload: dump,
+      updated_at: new Date().toISOString()
+    });
+    const st = document.getElementById("cloud-status");
+    st.textContent = error ? "☁️ Greška pri čuvanju" : "☁️ Sačuvano";
+  }
+
+  // Povlači podatke iz Supabase-a u localStorage
+  async function syncDown() {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return;
+    const { data, error } = await sb
+      .from("user_planners")
+      .select("payload")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (!error && data && data.payload) {
+      Object.entries(data.payload).forEach(([k, v]) => localStorage.setItem(k, v));
+      document.getElementById("cloud-status").textContent = "☁️ Sinhronizovano";
+    }
+  }
+
+  // Automatski sync kad god aplikacija nešto upiše u localStorage
+  const _origSetItem = localStorage.setItem.bind(localStorage);
+  let _syncTimer = null;
+  localStorage.setItem = function(k, v) {
+    _origSetItem(k, v);
+    if (k && !k.startsWith("sb-")) {
+      clearTimeout(_syncTimer);
+      _syncTimer = setTimeout(syncUp, 600);
+    }
+  };
+
+  async function cloudSignIn() {
+    const email = document.getElementById("cloud-email").value.trim();
+    const password = document.getElementById("cloud-pass").value;
+    setCloudMsg("Prijavljivanje...");
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) return setCloudMsg(error.message, true);
+    await syncDown();
+    setCloudMsg("Uspešno! Osvežavam...");
+    setTimeout(() => location.reload(), 600);
+  }
+
+  async function cloudSignUp() {
+    const email = document.getElementById("cloud-email").value.trim();
+    const password = document.getElementById("cloud-pass").value;
+    setCloudMsg("Pravim nalog...");
+    const { error } = await sb.auth.signUp({ email, password });
+    if (error) return setCloudMsg(error.message, true);
+    setCloudMsg("Nalog napravljen! Sada klikni 'Prijavi se'.");
+  }
+
+  async function cloudSignOut() {
+    await sb.auth.signOut();
+    location.reload();
+  }
+
+  async function initCloudUI() {
+    const { data: { user } } = await sb.auth.getUser();
+    const st = document.getElementById("cloud-status");
+    const btn = document.getElementById("cloud-btn");
+    if (user) {
+      st.textContent = "☁️ " + user.email.split("@")[0];
+      btn.textContent = "Odjava";
+      btn.onclick = cloudSignOut;
+      await syncDown();
+    } else {
+      st.textContent = "☁️ Offline";
+      btn.textContent = "Prijava";
+      btn.onclick = openCloudModal;
+    }
+  }
+  initCloudUI();
+</script>
+<!-- ===== KRAJ SUPABASE BLOKA ===== -->
 </html>
