@@ -334,6 +334,32 @@
       color: var(--muted);
     }
 
+    /* Workout notes & YouTube links */
+    .workout-notes-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .note-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .note-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0369A1;
+      background: var(--blue-soft);
+      border: 1px solid #BAE6FD;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
     /* Hydration Bottle */
     .water-wrap {
       display: grid;
@@ -631,7 +657,7 @@
   <main class="wrap">
     <div id="iframeNotice" class="notice hidden" style="margin-top:12px;">
       <div>
-        <strong>Savet za čuvanje podataka:</strong> Ako otvaraš aplikaciju unutar Google Sites / iframe-a, pregledač može izolovati memoriju. Za sigurno čuvanje otvori link direktno ili koristi <strong>Netlify Drop + Add to Home Screen</strong> i povremeno <strong>JSON Backup</strong>.
+        <strong>Savet za čuvanje podataka:</strong> Ako otvaraš aplikaciju unutar Google Sites / iframe-a, pregledač može izolovati memoriju. Za sigurno čuvanje otvori link direktno ili koristi <strong>GitHub Pages + Add to Home Screen</strong> i povremeno <strong>JSON Backup</strong>.
       </div>
       <button id="btnDismissNotice" type="button" class="pill" style="padding:4px 9px;">✕</button>
     </div>
@@ -643,7 +669,7 @@
           <span class="hero-tag">★ UPISANI U: <span id="heroProgramTag">12-Nedeljni Balet &amp; Pilates Plan</span></span>
           <span id="heroLevelBadge" class="hero-tag">Lv. 3 / 10</span>
         </div>
-        <h2 id="heroDayTitle" class="hero-title">Dan 1 • Bubble Butt &amp; zadnja loža</h2>
+        <h2 id="heroDayTitle" class="hero-title">Dan 1 • GLAVNI PLAN</h2>
         <p id="heroSubInfo" style="margin:0;font-size:12px;opacity:0.95;"></p>
 
         <div class="hero-metrics">
@@ -688,6 +714,14 @@
         </div>
         <div id="homeDayStrip" class="h-scroll" style="margin-bottom:12px;"></div>
         <div id="homeExerciseList" class="stack" style="gap:8px;padding-top:0;"></div>
+
+        <div class="workout-notes-box">
+          <label for="workoutNotesInput" style="display:block;font-size:11px;font-weight:800;color:var(--teal);margin-bottom:6px;">
+            📝 BELEŠKE ZA OVAJ WORKOUT (YOUTUBE LINK, DODATNI SET, IDEJA)
+          </label>
+          <textarea id="workoutNotesInput" rows="2" placeholder="Nalepi YouTube link ili napiši koji random workout planiraš za ovaj dan..."></textarea>
+          <div id="workoutNotesLinks" class="note-links"></div>
+        </div>
       </div>
 
       <div class="card">
@@ -862,18 +896,18 @@
 
         <div class="grid-2" style="margin-bottom:10px;">
           <div>
-            <label for="setExSec" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">TRAJANJE VEŽBE (30–60S)</label>
-            <input id="setExSec" type="number" min="15" max="120" step="5" />
+            <label for="setExSec" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">PODRAZUMEVANO VREME VEŽBE (S)</label>
+            <input id="setExSec" type="number" min="15" max="180" step="5" />
           </div>
           <div>
-            <label for="setRestSec" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">PAUZA IZMEĐU VEŽBI (5–10S)</label>
-            <input id="setRestSec" type="number" min="0" max="30" step="1" />
+            <label for="setRestSec" style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">PAUZA IZMEĐU VEŽBI (S)</label>
+            <input id="setRestSec" type="number" min="0" max="60" step="1" />
           </div>
         </div>
 
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
           <input id="setSound" type="checkbox" />
-          WebAudio zvučni signal na kraju vežbe / pauze
+          Bing zvučni signal na kraju vežbe i pauze
         </label>
       </div>
 
@@ -901,7 +935,10 @@
           <div id="plBar" class="bar-fill" style="background:#fff;"></div>
         </div>
       </div>
-      <button id="btnPlayerClose" type="button" class="adj-btn">✕ Izlaz</button>
+      <div style="display:flex;gap:6px;">
+        <button id="btnTestBing" type="button" class="adj-btn">🔔 Bing</button>
+        <button id="btnPlayerClose" type="button" class="adj-btn">✕ Izlaz</button>
+      </div>
     </div>
 
     <div id="playerActiveView" class="player-glass" style="text-align:center;margin:14px 0;">
@@ -911,7 +948,7 @@
 
       <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
         <button id="btnMinus15" type="button" class="adj-btn">−15s</button>
-        <div id="plTimer" class="timer-big">00:35</div>
+        <div id="plTimer" class="timer-big">00:45</div>
         <button id="btnPlus15" type="button" class="adj-btn">+15s</button>
       </div>
 
@@ -949,11 +986,11 @@
       const DOMS_TXT = ['0 • Bez upale', '1 • Blaga', '2 • Srednja', '3 • Jaka'];
 
       const PROGRAMS = [
-        { id: 'main12', name: '12-Nedeljni Balet & Pilates Plan', days: 84, badge: 'GLAVNI PLAN', badgeClass: 'main', color: 'pink', desc: 'Prioritetni plan za vitku liniju, bubble butt, špagu, 5 sklekova i stoj na glavi.' },
+        { id: 'main12', name: '12-Nedeljni Balet & Pilates Plan', days: 84, badge: 'GLAVNI PLAN', badgeClass: 'main', color: 'pink', desc: 'Prioritetni plan sa fokusom na gluteus, vitku liniju, špagu, 5 sklekova i stoj na glavi.' },
         { id: 'flex14', name: '2-Week Flexibility Challenge', days: 14, badge: '14 DANA', badgeClass: 'teal', color: 'teal', desc: 'Dnevno istezanje zadnje lože, kukova i špage uz pojas od bademantila.' },
         { id: 'pilates21', name: '3-Week Pilates Sculpt', days: 21, badge: '21 DAN', badgeClass: 'blue', color: 'blue', desc: 'Duboki stomak, uži struk i baletska kontrola bez napucavanja.' },
         { id: 'cardio10', name: '10-Day Low-Impact Cardio', days: 10, badge: '10 DANA', badgeClass: 'coral', color: 'coral', desc: 'Tihi kardio bez skakanja prilagođen maloj sobi.' },
-        { id: 'butt7', name: '7-Day Bubble Butt Boost', days: 7, badge: '7 DANA', badgeClass: 'main', color: 'pink', desc: 'Fokus na gluteus i zadnju ložu sa progresivnim serijama.' },
+        { id: 'butt7', name: '7-Day Bubble Butt Boost', days: 7, badge: '7 DANA', badgeClass: 'main', color: 'pink', desc: 'Fokus na gluteus i zadnju ložu sa raznovrsnim serijama.' },
         { id: 'waist14', name: '14-Day Tiny Waist & Posture', days: 14, badge: '14 DANA', badgeClass: 'teal', color: 'teal', desc: 'Stomach vacuum, bočni plank i poravnanje ramena i kičme.' },
         { id: 'invert21', name: '21-Day Handstand & Headstand Prep', days: 21, badge: '21 DAN', badgeClass: 'blue', color: 'blue', desc: 'Postepena priprema za dolphin pose, headstand uz zid i balans.' }
       ];
@@ -970,68 +1007,96 @@
         const dIdx = (day - 1) % 7;
         const wk = Math.ceil(day / 7);
         const cues = {
-          glute: 'Tighten your abdominal muscles & squeeze glutes.',
-          core: 'Draw ribs gently down; keep lower back quiet.',
-          flex: 'Breathe slowly into the stretch; never bounce.',
-          cardio: 'Light quiet steps; stay tall and engaged.',
-          invert: 'Stack shoulders over elbows; keep neck relaxed.'
+          glute: 'Stisni gluteus na vrhu 1s; ne izvijaj donja leđa.',
+          core: 'Spusti rebra dole; miran trup bez ljuljanja.',
+          flex: 'Diši polako u istezanje; bez cimanja.',
+          cardio: 'Tihi koraci, uspravno držanje.',
+          invert: 'Ramena iznad laktova, opušten vrat.'
         };
+
         if (progId === 'flex14' || progId === 'invert21') {
           const isInv = progId === 'invert21';
           return [
-            { name: isInv ? 'Dolphin Pose Hold' : 'Forward Fold (pojas)', sets: 3, reps: isInv ? '25-45s' : '30-45s', cue: isInv ? cues.invert : cues.flex },
-            { name: isInv ? 'Wall Hollow Body Hold' : 'Half Split (zadnja loža)', sets: 3, reps: '20-35s / strana', cue: cues.core },
-            { name: isInv ? 'Headstand Prep uz zid' : 'Butterfly Kukovi', sets: 3, reps: '20-40s', cue: cues.invert },
-            { name: isInv ? 'Shoulder Taps Plank' : 'Aktivna Špaga', sets: 2, reps: '20-35s / strana', cue: cues.flex }
+            { name: isInv ? 'Dolphin Pose Hold' : 'Forward Fold (pojas)', sets: 2, reps: isInv ? '25s' : '30s', cue: isInv ? cues.invert : cues.flex },
+            { name: 'Glute Bridge Mobilnost', sets: 2, reps: '10 pon.', cue: cues.glute },
+            { name: 'Half Split (zadnja loža)', sets: 2, reps: '20s / strana', cue: cues.flex },
+            { name: 'Butterfly Kukovi', sets: 2, reps: '25s', cue: cues.flex },
+            { name: isInv ? 'Headstand Prep uz zid' : 'Aktivna Špaga', sets: 2, reps: '20s / strana', cue: isInv ? cues.invert : cues.flex },
+            { name: 'Shoulder Taps Plank', sets: 2, reps: '8 / strana', cue: cues.core }
           ];
         }
+
         if (progId === 'pilates21' || progId === 'waist14') {
           return [
-            { name: 'Dead Bug (11-line)', sets: 3, reps: `${10 + (day % 6)} / strana`, cue: cues.core },
-            { name: 'Stomach Vacuum', sets: 3, reps: `${15 + (day % 10)}s`, cue: 'Pull navel softly toward spine.' },
-            { name: 'Side Plank Hold', sets: 3, reps: `${20 + (day % 15)}s / strana`, cue: cues.core },
-            { name: 'Lean Arm Circles', sets: 3, reps: '35s', cue: 'Long arms, relaxed shoulders.' }
+            { name: 'Glute Bridge + Pulse', sets: 3, reps: '10 pon.', cue: cues.glute },
+            { name: 'Dead Bug (11-line)', sets: 2, reps: `${8 + (day % 4)} / strana`, cue: cues.core },
+            { name: 'Stomach Vacuum', sets: 2, reps: '15s', cue: 'Meko uvuci pupak ka kičmi.' },
+            { name: 'Side Plank Hold', sets: 2, reps: '20s / strana', cue: cues.core },
+            { name: 'Clamshells', sets: 2, reps: '10 / strana', cue: cues.glute },
+            { name: 'Lean Arm Circles', sets: 2, reps: '25s', cue: 'Duge ruke, opuštena ramena.' }
           ];
         }
+
         if (progId === 'cardio10') {
           return [
-            { name: 'Marching High Knees', sets: 4, reps: '35s', cue: cues.cardio },
-            { name: 'Knee-to-Elbow Twist', sets: 4, reps: '35s', cue: cues.core },
-            { name: 'Shadow Boxing', sets: 4, reps: '40s', cue: cues.cardio },
-            { name: 'Slow Mountain Climbers', sets: 3, reps: '30s', cue: cues.cardio }
+            { name: 'Marching High Knees', sets: 2, reps: '30s', cue: cues.cardio },
+            { name: 'Glute Bridge Brzi', sets: 2, reps: '12 pon.', cue: cues.glute },
+            { name: 'Knee-to-Elbow Twist', sets: 2, reps: '25s', cue: cues.core },
+            { name: 'Donkey Kicks Flow', sets: 2, reps: '10 / noga', cue: cues.glute },
+            { name: 'Shadow Boxing', sets: 2, reps: '30s', cue: cues.cardio },
+            { name: 'Slow Mountain Climbers', sets: 2, reps: '20s', cue: cues.cardio }
           ];
         }
+
         if (progId === 'butt7') {
           return [
-            { name: 'Glute Bridge (stisak)', sets: 4, reps: `${14 + day}`, cue: cues.glute },
-            { name: 'Donkey Kicks', sets: 4, reps: `${12 + day} / noga`, cue: cues.glute },
-            { name: 'Fire Hydrants', sets: 3, reps: `${12 + day} / noga`, cue: cues.glute },
-            { name: 'Clamshells na krevetu', sets: 3, reps: '16 / strana', cue: cues.glute }
+            { name: 'Glute Bridge (stisak)', sets: 3, reps: `${10 + (day % 4)} pon.`, cue: cues.glute },
+            { name: 'Frog Pumps', sets: 2, reps: '12 pon.', cue: cues.glute },
+            { name: 'Donkey Kicks', sets: 2, reps: '10 / noga', cue: cues.glute },
+            { name: 'Fire Hydrants', sets: 2, reps: '10 / noga', cue: cues.glute },
+            { name: 'Clamshells na krevetu', sets: 2, reps: '12 / strana', cue: cues.glute },
+            { name: 'Single-Leg Bridge', sets: 2, reps: '6 / noga', cue: cues.glute }
           ];
         }
-        // Main 12-week plan rotation
-        const sets = wk <= 3 ? 3 : wk <= 8 ? 4 : 5;
+
+        // Glavni 12-nedeljni plan: ravnomerno celo telo, NAJJAČI fokus na gluteus, kraće serije/ponavljanja
+        const baseSets = wk <= 4 ? 2 : 3;
         if (dIdx === 0 || dIdx === 3) {
           return [
-            { name: 'Glute Bridge (stisak)', sets, reps: `${14 + wk}`, cue: cues.glute },
-            { name: 'Single-Leg Glute Bridge', sets: 3, reps: `${8 + wk} / noga`, cue: cues.glute },
-            { name: 'Donkey Kicks', sets, reps: `${12 + wk} / noga`, cue: cues.glute },
-            { name: 'Istezanje zadnje lože (pojas)', sets: 2, reps: '30s / noga', cue: cues.flex }
+            { name: 'Glute Bridge + 2s Hold', sets: baseSets + 1, reps: '10 pon.', cue: cues.glute },
+            { name: 'Single-Leg Glute Bridge', sets: baseSets, reps: '6 / noga', cue: cues.glute },
+            { name: 'Clamshells (gluteus medius)', sets: baseSets, reps: '10 / strana', cue: cues.glute },
+            { name: 'Donkey Kicks', sets: baseSets, reps: '10 / noga', cue: cues.glute },
+            { name: 'Dead Bug (11-line)', sets: 2, reps: '8 / strana', cue: cues.core },
+            { name: 'Istezanje zadnje lože (pojas)', sets: 2, reps: '25s / noga', cue: cues.flex }
           ];
         }
         if (dIdx === 1 || dIdx === 4) {
           return [
-            { name: 'Dead Bug (11-line)', sets, reps: `${10 + wk} / strana`, cue: cues.core },
-            { name: 'Stomach Vacuum', sets: 3, reps: '20s', cue: cues.core },
-            { name: 'Sklekovi (krevet / kolena)', sets: 3, reps: '5 ponavljanja', cue: 'Keep core tight, lower smoothly.' },
-            { name: 'Side Plank', sets: 3, reps: '25s / strana', cue: cues.core }
+            { name: 'Frog Pumps (gluteus)', sets: baseSets + 1, reps: '12 pon.', cue: cues.glute },
+            { name: 'Fire Hydrants', sets: baseSets, reps: '10 / strana', cue: cues.glute },
+            { name: 'Side-Lying Leg Lift + Circle', sets: baseSets, reps: '8 / strana', cue: cues.glute },
+            { name: 'Sklekovi (krevet / kolena)', sets: 2, reps: '5 pon.', cue: 'Mirno telo, kontrolisan spust.' },
+            { name: 'Stomach Vacuum', sets: 2, reps: '15s', cue: cues.core },
+            { name: 'Side Plank', sets: 2, reps: '20s / strana', cue: cues.core }
           ];
         }
+        if (dIdx === 2 || dIdx === 5) {
+          return [
+            { name: 'Reverse Lunge (gluteus fokus)', sets: baseSets, reps: '7 / noga', cue: cues.glute },
+            { name: 'Glute Bridge Pulses', sets: baseSets + 1, reps: '12 pon.', cue: cues.glute },
+            { name: 'Port de Bras + Ruke', sets: 2, reps: '10 pon.', cue: 'Baletsko držanje ramena.' },
+            { name: 'Forward Fold (pojas)', sets: 2, reps: '25s', cue: cues.flex },
+            { name: 'Half Split / Špaga Prep', sets: 2, reps: '25s / strana', cue: cues.flex },
+            { name: 'Dolphin / Headstand Prep', sets: 2, reps: '20s', cue: cues.invert }
+          ];
+        }
+        // Dan 7: oporavak + blagi gluteus aktivacioni flow
         return [
-          { name: 'Forward Fold (pojas)', sets: 3, reps: '30s', cue: cues.flex },
-          { name: 'Half Split / Špaga Prep', sets: 2, reps: '30s / strana', cue: cues.flex },
-          { name: 'Dolphin / Headstand Prep', sets: 3, reps: '25s', cue: cues.invert },
-          { name: 'Legs Up the Wall', sets: 1, reps: '3 min', cue: cues.flex }
+          { name: 'Gentle Glute Bridge', sets: 2, reps: '8 pon.', cue: cues.glute },
+          { name: 'Clamshells (lagano)', sets: 2, reps: '8 / strana', cue: cues.glute },
+          { name: 'Cat-Cow + Thoracic Flow', sets: 2, reps: '8 pon.', cue: cues.flex },
+          { name: 'Legs Up the Wall', sets: 1, reps: '2 min', cue: cues.flex }
         ];
       }
 
@@ -1040,10 +1105,11 @@
           activeProgramId: 'main12',
           levels: { main12: 3, flex14: 2, pilates21: 3, cardio10: 2, butt7: 3, waist14: 2, invert21: 1 },
           selectedDay: { main12: 1 },
-          settings: { goal: 'Tone & Lean', waterGoalMl: 2200, exerciseSec: 35, restSec: 8, sound: true },
+          settings: { goal: 'Tone & Lean', waterGoalMl: 2200, exerciseSec: 45, restSec: 10, sound: true },
           days: {
-            main12_d1: { completed: [true, true, false, false], steps: '10400', waterMl: 1200, noSugar: false, energy: 4, doms: 1, notes: 'Prvi dan — 10.400 koraka, bez stresa.' }
+            main12_d1: { completed: [true, true, false, false, false, false], steps: '10400', waterMl: 1200, noSugar: false, energy: 4, doms: 1, notes: 'Prvi dan — 10.400 koraka, bez stresa.' }
           },
+          workoutNotes: {},
           history: [],
           milestones: { split: false, pushups: false, headstand: false, abs11: false, toes: false }
         };
@@ -1062,6 +1128,7 @@
               selectedDay: { ...base.selectedDay, ...(parsed.selectedDay || {}) },
               settings: { ...base.settings, ...(parsed.settings || {}) },
               days: { ...base.days, ...(parsed.days || {}) },
+              workoutNotes: { ...base.workoutNotes, ...(parsed.workoutNotes || {}) },
               milestones: { ...base.milestones, ...(parsed.milestones || {}) },
               history: Array.isArray(parsed.history) ? parsed.history : []
             };
@@ -1119,6 +1186,16 @@
         return { doneDays, totalDays: prog.days, pct };
       }
 
+      function renderWorkoutNoteLinks(text) {
+        const box = document.getElementById('workoutNotesLinks');
+        const matches = (text || '').match(/https?:\/\/[^\s]+/g) || [];
+        box.innerHTML = matches.map((url, idx) => {
+          const safe = url.replace(/"/g, '&quot;');
+          const label = /youtu\.?be/.test(url) ? `▶ YouTube ${idx + 1}` : `🔗 Link ${idx + 1}`;
+          return `<a class="note-link-chip" href="${safe}" target="_blank" rel="noopener">${label}</a>`;
+        }).join('');
+      }
+
       // Tabs
       function setTab(tab) {
         activeTab = tab;
@@ -1141,6 +1218,7 @@
         const pStats = calcProgramStats(prog);
         const exList = getExercisesForProgramDay(prog.id, day);
         const rec = getDayRec(prog.id, day);
+        const dayKey = `${prog.id}_d${day}`;
 
         document.getElementById('heroProgramTag').textContent = prog.name;
         document.getElementById('heroLevelBadge').textContent = `Lv. ${lvl} / 10`;
@@ -1196,6 +1274,11 @@
           listEl.appendChild(row);
         });
         document.getElementById('homeDayProgText').textContent = `${checkedCnt}/${exList.length} vežbi`;
+
+        // Workout notes
+        const wNotesVal = state.workoutNotes[dayKey] || '';
+        document.getElementById('workoutNotesInput').value = wNotesVal;
+        renderWorkoutNoteLinks(wNotesVal);
 
         // Hydration
         const goal = Math.max(500, parseInt(state.settings.waterGoalMl, 10) || 2200);
@@ -1437,6 +1520,13 @@
         getDayRec(prog.id, day).notes = e.target.value;
         save();
       });
+      document.getElementById('workoutNotesInput').addEventListener('input', e => {
+        const prog = getProg(state.activeProgramId);
+        const day = Math.min(prog.days, Math.max(1, state.selectedDay[prog.id] || 1));
+        state.workoutNotes[`${prog.id}_d${day}`] = e.target.value;
+        renderWorkoutNoteLinks(e.target.value);
+        save();
+      });
 
       document.querySelectorAll('#statsFilterGroup .seg-btn').forEach(b => b.addEventListener('click', () => {
         statsFilter = b.dataset.f;
@@ -1449,34 +1539,57 @@
         document.getElementById(id).addEventListener('change', () => {
           state.settings.goal = document.getElementById('setGoal').value;
           state.settings.waterGoalMl = Math.max(500, parseInt(document.getElementById('setWaterGoal').value, 10) || 2200);
-          state.settings.exerciseSec = Math.max(15, parseInt(document.getElementById('setExSec').value, 10) || 35);
-          state.settings.restSec = Math.max(0, parseInt(document.getElementById('setRestSec').value, 10) || 8);
+          state.settings.exerciseSec = Math.max(15, parseInt(document.getElementById('setExSec').value, 10) || 45);
+          state.settings.restSec = Math.max(0, parseInt(document.getElementById('setRestSec').value, 10) || 10);
           state.settings.sound = document.getElementById('setSound').checked;
           save();
+          if (activeTab === 'home') renderHome();
           toast('Podešavanja sačuvana ✓');
         });
       });
 
-      // Guided Workout Player
-      let plQueue = [], plIndex = 0, plMode = 'work', plLeft = 35, plPaused = false, plTimerId = null, plElapsedSec = 0;
+      // Guided Workout Player + Bing audio
+      let plQueue = [], plIndex = 0, plMode = 'work', plLeft = 45, plPaused = false, plTimerId = null, plElapsedSec = 0;
+      let sharedAudioCtx = null;
 
-      function playBeep(freq = 660) {
+      function playBeep(freq = 784) {
         if (!state.settings.sound) return;
         try {
           const Ctx = window.AudioContext || window.webkitAudioContext;
-          const ctx = new Ctx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          gain.gain.setValueAtTime(0.14, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.38);
+          if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+          if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+          const now = sharedAudioCtx.currentTime;
+
+          // Prvi "bing"
+          const osc1 = sharedAudioCtx.createOscillator();
+          const gain1 = sharedAudioCtx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc1.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.08);
+          gain1.gain.setValueAtTime(0.001, now);
+          gain1.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+          gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+          osc1.connect(gain1);
+          gain1.connect(sharedAudioCtx.destination);
+          osc1.start(now);
+          osc1.stop(now + 0.38);
+
+          // Drugi nežni eho "bing"
+          const osc2 = sharedAudioCtx.createOscillator();
+          const gain2 = sharedAudioCtx.createGain();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 1.25, now + 0.18);
+          gain2.gain.setValueAtTime(0.001, now + 0.18);
+          gain2.gain.exponentialRampToValueAtTime(0.12, now + 0.21);
+          gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.58);
+          osc2.connect(gain2);
+          gain2.connect(sharedAudioCtx.destination);
+          osc2.start(now + 0.18);
+          osc2.stop(now + 0.6);
         } catch (e) {}
       }
+
+      document.getElementById('btnTestBing').addEventListener('click', () => playBeep(880));
 
       function stopPlayerInterval() {
         clearInterval(plTimerId);
@@ -1520,7 +1633,7 @@
             updatePlayerUI();
             return;
           }
-          playBeep(plMode === 'work' ? 587 : 784);
+          playBeep(plMode === 'work' ? 740 : 988);
           if (plMode === 'work' && plIndex < plQueue.length - 1 && state.settings.restSec > 0) {
             plMode = 'rest';
             plLeft = state.settings.restSec;
@@ -1565,6 +1678,7 @@
         if (plIndex < plQueue.length - 1) { plIndex++; plMode = 'work'; plLeft = state.settings.exerciseSec; updatePlayerUI(); }
         else {
           stopPlayerInterval();
+          playBeep(988);
           document.getElementById('playerActiveView').classList.add('hidden');
           document.getElementById('playerDoneView').classList.remove('hidden');
         }
@@ -1604,12 +1718,15 @@
       }
       function exportCSV() {
         const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-        const rows = [['Program', 'Dan', 'Koraci', 'Voda (ml)', 'No Sugar', 'Energija', 'DOMS', 'Beleske'].map(esc).join(',')];
+        const rows = [['Program', 'Dan', 'Koraci', 'Voda (ml)', 'No Sugar', 'Energija', 'DOMS', 'Beleske', 'WorkoutBeleske'].map(esc).join(',')];
         PROGRAMS.forEach(p => {
           for (let d = 1; d <= p.days; d++) {
-            const r = state.days[`${p.id}_d${d}`];
-            if (!r) continue;
-            rows.push([p.name, d, r.steps || '', r.waterMl || 0, r.noSugar ? 'DA' : 'NE', r.energy || '', r.doms ?? '', r.notes || ''].map(esc).join(','));
+            const key = `${p.id}_d${d}`;
+            const r = state.days[key];
+            const wNote = state.workoutNotes[key] || '';
+            if (!r && !wNote) continue;
+            const rec = r || {};
+            rows.push([p.name, d, rec.steps || '', rec.waterMl || 0, rec.noSugar ? 'DA' : 'NE', rec.energy || '', rec.doms ?? '', rec.notes || '', wNote].map(esc).join(','));
           }
         });
         const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1662,174 +1779,175 @@
       setTab('home');
     })();
   </script>
-</body>
+
   <!-- ===== SUPABASE CLOUD LOGIN & SYNC ===== -->
-<style>
-  #cloud-bar {
-    position: fixed; top: 10px; right: 10px; z-index: 9998;
-    display: flex; align-items: center; gap: 6px;
-    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
-    padding: 6px 10px; border-radius: 999px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-    font-family: system-ui, -apple-system, sans-serif; font-size: 12px;
-    border: 1px solid #ffd6e5;
-  }
-  #cloud-bar button {
-    border: none; border-radius: 999px; padding: 5px 10px;
-    font-size: 12px; font-weight: 600; cursor: pointer;
-    background: linear-gradient(135deg, #ff6b9d, #ff7a6e); color: #fff;
-  }
-  #cloud-modal {
-    position: fixed; inset: 0; z-index: 9999; display: none;
-    align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.35); backdrop-filter: blur(4px);
-    padding: 16px; font-family: system-ui, -apple-system, sans-serif;
-  }
-  #cloud-modal.open { display: flex; }
-  .cloud-card {
-    background: #fff; border-radius: 20px; padding: 22px; width: 100%; max-width: 340px;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.18); border: 1px solid #ffe4ee;
-  }
-  .cloud-card h3 { margin: 0 0 6px; font-size: 18px; color: #1f2937; }
-  .cloud-card p { margin: 0 0 14px; font-size: 13px; color: #6b7280; }
-  .cloud-card input {
-    width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px;
-    border: 1px solid #e5e7eb; border-radius: 12px; font-size: 14px;
-  }
-  .cloud-actions { display: flex; gap: 8px; margin-top: 6px; }
-  .cloud-actions button {
-    flex: 1; border: none; border-radius: 12px; padding: 10px;
-    font-weight: 600; font-size: 14px; cursor: pointer;
-  }
-  .btn-primary { background: linear-gradient(135deg, #ff6b9d, #14b8a6); color: #fff; }
-  .btn-secondary { background: #f3f4f6; color: #374151; }
-  #cloud-msg { margin-top: 10px; font-size: 12px; color: #0f766e; min-height: 16px; }
-</style>
+  <style>
+    #cloud-bar {
+      position: fixed; top: 10px; right: 10px; z-index: 9998;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      font-family: system-ui, -apple-system, sans-serif; font-size: 12px;
+      border: 1px solid #ffd6e5;
+    }
+    #cloud-bar button {
+      border: none; border-radius: 999px; padding: 5px 10px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      background: linear-gradient(135deg, #ff6b9d, #ff7a6e); color: #fff;
+    }
+    #cloud-modal {
+      position: fixed; inset: 0; z-index: 9999; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.35); backdrop-filter: blur(4px);
+      padding: 16px; font-family: system-ui, -apple-system, sans-serif;
+    }
+    #cloud-modal.open { display: flex; }
+    .cloud-card {
+      background: #fff; border-radius: 20px; padding: 22px; width: 100%; max-width: 340px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18); border: 1px solid #ffe4ee;
+    }
+    .cloud-card h3 { margin: 0 0 6px; font-size: 18px; color: #1f2937; }
+    .cloud-card p { margin: 0 0 14px; font-size: 13px; color: #6b7280; }
+    .cloud-card input {
+      width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px;
+      border: 1px solid #e5e7eb; border-radius: 12px; font-size: 14px;
+    }
+    .cloud-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .cloud-actions button {
+      flex: 1; border: none; border-radius: 12px; padding: 10px;
+      font-weight: 600; font-size: 14px; cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, #ff6b9d, #14b8a6); color: #fff; }
+    .btn-secondary { background: #f3f4f6; color: #374151; }
+    #cloud-msg { margin-top: 10px; font-size: 12px; color: #0f766e; min-height: 16px; }
+  </style>
 
-<div id="cloud-bar">
-  <span id="cloud-status">☁️ Nisi prijavljena</span>
-  <button id="cloud-btn" onclick="openCloudModal()">Prijava</button>
-</div>
+  <div id="cloud-bar">
+    <span id="cloud-status">☁️ Nisi prijavljena</span>
+    <button id="cloud-btn" onclick="openCloudModal()">Prijava</button>
+  </div>
 
-<div id="cloud-modal">
-  <div class="cloud-card">
-    <h3>☁️ Cloud čuvanje</h3>
-    <p>Prijavi se da bi ti se napredak čuvao i sinhronizovao između iPhone-a i laptopa.</p>
-    <input id="cloud-email" type="email" placeholder="Tvoj email" autocomplete="email" />
-    <input id="cloud-pass" type="password" placeholder="Lozinka (min. 6 znakova)" autocomplete="current-password" />
-    <div class="cloud-actions">
-      <button class="btn-primary" onclick="cloudSignIn()">Prijavi se</button>
-      <button class="btn-secondary" onclick="cloudSignUp()">Napravi nalog</button>
-    </div>
-    <div id="cloud-msg"></div>
-    <div class="cloud-actions" style="margin-top:10px;">
-      <button class="btn-secondary" onclick="closeCloudModal()">Zatvori</button>
+  <div id="cloud-modal">
+    <div class="cloud-card">
+      <h3>☁️ Cloud čuvanje</h3>
+      <p>Prijavi se da bi ti se napredak čuvao i sinhronizovao između iPhone-a i laptopa.</p>
+      <input id="cloud-email" type="email" placeholder="Tvoj email" autocomplete="email" />
+      <input id="cloud-pass" type="password" placeholder="Lozinka (min. 6 znakova)" autocomplete="current-password" />
+      <div class="cloud-actions">
+        <button class="btn-primary" onclick="cloudSignIn()">Prijavi se</button>
+        <button class="btn-secondary" onclick="cloudSignUp()">Napravi nalog</button>
+      </div>
+      <div id="cloud-msg"></div>
+      <div class="cloud-actions" style="margin-top:10px;">
+        <button class="btn-secondary" onclick="closeCloudModal()">Zatvori</button>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-  const SUPABASE_URL = "https://ydmxnzqihokmeyxrwksa.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_QB6aHVUVpgGyNHfa8T_23w_doCkDI5R";
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  <script>
+    const SUPABASE_URL = "https://ydmxnzqihokmeyxrwksa.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_QB6aHVUVpgGyNHfa8T_23w_doCkDI5R";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  function openCloudModal() {
-    document.getElementById("cloud-modal").classList.add("open");
-  }
-  function closeCloudModal() {
-    document.getElementById("cloud-modal").classList.remove("open");
-  }
-  function setCloudMsg(txt, isErr) {
-    const el = document.getElementById("cloud-msg");
-    el.textContent = txt;
-    el.style.color = isErr ? "#e11d48" : "#0f766e";
-  }
-
-  // Prikuplja sve iz localStorage-a i šalje u Supabase
-  async function syncUp() {
-    const { data: { user } } = await sb.auth.getUser();
-    if (!user) return;
-    const dump = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && !k.startsWith("sb-")) dump[k] = localStorage.getItem(k);
+    function openCloudModal() {
+      document.getElementById("cloud-modal").classList.add("open");
     }
-    const { error } = await sb.from("user_planners").upsert({
-      user_id: user.id,
-      payload: dump,
-      updated_at: new Date().toISOString()
-    });
-    const st = document.getElementById("cloud-status");
-    st.textContent = error ? "☁️ Greška pri čuvanju" : "☁️ Sačuvano";
-  }
-
-  // Povlači podatke iz Supabase-a u localStorage
-  async function syncDown() {
-    const { data: { user } } = await sb.auth.getUser();
-    if (!user) return;
-    const { data, error } = await sb
-      .from("user_planners")
-      .select("payload")
-      .eq("user_id", user.id)
-      .maybeSingle();
-    if (!error && data && data.payload) {
-      Object.entries(data.payload).forEach(([k, v]) => localStorage.setItem(k, v));
-      document.getElementById("cloud-status").textContent = "☁️ Sinhronizovano";
+    function closeCloudModal() {
+      document.getElementById("cloud-modal").classList.remove("open");
     }
-  }
-
-  // Automatski sync kad god aplikacija nešto upiše u localStorage
-  const _origSetItem = localStorage.setItem.bind(localStorage);
-  let _syncTimer = null;
-  localStorage.setItem = function(k, v) {
-    _origSetItem(k, v);
-    if (k && !k.startsWith("sb-")) {
-      clearTimeout(_syncTimer);
-      _syncTimer = setTimeout(syncUp, 600);
+    function setCloudMsg(txt, isErr) {
+      const el = document.getElementById("cloud-msg");
+      el.textContent = txt;
+      el.style.color = isErr ? "#e11d48" : "#0f766e";
     }
-  };
 
-  async function cloudSignIn() {
-    const email = document.getElementById("cloud-email").value.trim();
-    const password = document.getElementById("cloud-pass").value;
-    setCloudMsg("Prijavljivanje...");
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) return setCloudMsg(error.message, true);
-    await syncDown();
-    setCloudMsg("Uspešno! Osvežavam...");
-    setTimeout(() => location.reload(), 600);
-  }
+    // Prikuplja sve iz localStorage-a i šalje u Supabase
+    async function syncUp() {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) return;
+      const dump = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && !k.startsWith("sb-")) dump[k] = localStorage.getItem(k);
+      }
+      const { error } = await sb.from("user_planners").upsert({
+        user_id: user.id,
+        payload: dump,
+        updated_at: new Date().toISOString()
+      });
+      const st = document.getElementById("cloud-status");
+      st.textContent = error ? "☁️ Greška pri čuvanju" : "☁️ Sačuvano";
+    }
 
-  async function cloudSignUp() {
-    const email = document.getElementById("cloud-email").value.trim();
-    const password = document.getElementById("cloud-pass").value;
-    setCloudMsg("Pravim nalog...");
-    const { error } = await sb.auth.signUp({ email, password });
-    if (error) return setCloudMsg(error.message, true);
-    setCloudMsg("Nalog napravljen! Sada klikni 'Prijavi se'.");
-  }
+    // Povlači podatke iz Supabase-a u localStorage
+    async function syncDown() {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) return;
+      const { data, error } = await sb
+        .from("user_planners")
+        .select("payload")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (!error && data && data.payload) {
+        Object.entries(data.payload).forEach(([k, v]) => localStorage.setItem(k, v));
+        document.getElementById("cloud-status").textContent = "☁️ Sinhronizovano";
+      }
+    }
 
-  async function cloudSignOut() {
-    await sb.auth.signOut();
-    location.reload();
-  }
+    // Automatski sync kad god aplikacija nešto upiše u localStorage
+    const _origSetItem = localStorage.setItem.bind(localStorage);
+    let _syncTimer = null;
+    localStorage.setItem = function(k, v) {
+      _origSetItem(k, v);
+      if (k && !k.startsWith("sb-")) {
+        clearTimeout(_syncTimer);
+        _syncTimer = setTimeout(syncUp, 600);
+      }
+    };
 
-  async function initCloudUI() {
-    const { data: { user } } = await sb.auth.getUser();
-    const st = document.getElementById("cloud-status");
-    const btn = document.getElementById("cloud-btn");
-    if (user) {
-      st.textContent = "☁️ " + user.email.split("@")[0];
-      btn.textContent = "Odjava";
-      btn.onclick = cloudSignOut;
+    async function cloudSignIn() {
+      const email = document.getElementById("cloud-email").value.trim();
+      const password = document.getElementById("cloud-pass").value;
+      setCloudMsg("Prijavljivanje...");
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return setCloudMsg(error.message, true);
       await syncDown();
-    } else {
-      st.textContent = "☁️ Offline";
-      btn.textContent = "Prijava";
-      btn.onclick = openCloudModal;
+      setCloudMsg("Uspešno! Osvežavam...");
+      setTimeout(() => location.reload(), 600);
     }
-  }
-  initCloudUI();
-</script>
-<!-- ===== KRAJ SUPABASE BLOKA ===== -->
+
+    async function cloudSignUp() {
+      const email = document.getElementById("cloud-email").value.trim();
+      const password = document.getElementById("cloud-pass").value;
+      setCloudMsg("Pravim nalog...");
+      const { error } = await sb.auth.signUp({ email, password });
+      if (error) return setCloudMsg(error.message, true);
+      setCloudMsg("Nalog napravljen! Sada klikni 'Prijavi se'.");
+    }
+
+    async function cloudSignOut() {
+      await sb.auth.signOut();
+      location.reload();
+    }
+
+    async function initCloudUI() {
+      const { data: { user } } = await sb.auth.getUser();
+      const st = document.getElementById("cloud-status");
+      const btn = document.getElementById("cloud-btn");
+      if (user) {
+        st.textContent = "☁️ " + user.email.split("@")[0];
+        btn.textContent = "Odjava";
+        btn.onclick = cloudSignOut;
+        await syncDown();
+      } else {
+        st.textContent = "☁️ Offline";
+        btn.textContent = "Prijava";
+        btn.onclick = openCloudModal;
+      }
+    }
+    initCloudUI();
+  </script>
+  <!-- ===== KRAJ SUPABASE BLOKA ===== -->
+</body>
 </html>
